@@ -1,17 +1,27 @@
 import { PrismaClient } from "@prisma/client";
+import type { Currency } from "@prisma/client";
+
 const prisma = new PrismaClient();
 
+interface ProductData {
+  name: string;
+  slug: string;
+  description: string;
+  price: number;
+  currency: Currency;
+  images: string[];
+  inStock: number;
+}
+
 async function main() {
-  const products = [
+  const products: ProductData[] = [
     {
       name: "Sac en cuir Noble",
       slug: "sac-en-cuir-noble",
       description: "Sac en cuir pleine fleur, finitions dorées.",
-      price: 250000, // en centimes ou unité mineure (XOF example)
+      price: 250000,
       currency: "XOF",
-      images: [
-        "https://res.cloudinary.com/demo/image/upload/sample.jpg"
-      ],
+      images: ["https://res.cloudinary.com/demo/image/upload/sample.jpg"],
       inStock: 5
     },
     {
@@ -20,9 +30,7 @@ async function main() {
       description: "Montre mécanique haut de gamme, bracelet cuir.",
       price: 1200000,
       currency: "XOF",
-      images: [
-        "https://res.cloudinary.com/demo/image/upload/sample.jpg"
-      ],
+      images: ["https://res.cloudinary.com/demo/image/upload/sample.jpg"],
       inStock: 2
     }
   ];
@@ -31,14 +39,16 @@ async function main() {
     await prisma.product.upsert({
       where: { slug: p.slug },
       update: {},
-      create: p as any
+      create: p
     });
   }
+
+  console.log("✅ Database seeded successfully");
 }
 
 main()
   .catch((e) => {
-    console.error(e);
+    console.error("❌ Seeding error:", e);
     process.exit(1);
   })
   .finally(async () => {

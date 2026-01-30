@@ -1,6 +1,5 @@
 import { prisma } from "@/lib/prisma";
 import ProductGallery from "@/components/ProductGallery";
-import stripe from "@/lib/stripe";
 
 type Props = { params: { slug: string } };
 
