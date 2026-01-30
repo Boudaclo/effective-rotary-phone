@@ -1,7 +1,7 @@
+import React from "react";
 import Link from "next/link";
 
 type Props = {
-  id: string;
   name: string;
   price: number;
   currency: string;
